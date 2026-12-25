@@ -3,19 +3,32 @@ import SectionFX from "../components/SectionFX";
 
 const SKILL_GROUPS = [
   {
-    title: "Frontend Development",
-    desc: "I build responsive interfaces and reusable components with modern React.",
-    items: ["React", "JavaScript", "HTML / CSS", "Responsive UI"],
+    title: "Networking Fundamentals",
+    desc: "Currently building my knowledge of computer networks and troubleshooting.",
+    items: [
+      "IP Addressing & Subnetting",
+      "TCP/IP & OSI Model",
+      "DNS & DHCP",
+      "ARP & ICMP",
+      "Network Troubleshooting",
+      "Network Media",
+      "Ethernet Fundamentals",
+    ],
   },
   {
-    title: "UI / Tools",
-    desc: "I design clean layouts and support development with helpful tools.",
-    items: ["Figma", "Git / GitHub","Node Basics"],
+    title: "Software Development & Tools",
+    desc: "Basic knowledge and project experience in web and mobile development.",
+    items: ["React", "Flutter & Dart", "HTML / CSS", "Figma", "Git / GitHub"],
   },
   {
     title: "Creative Skills",
-    desc: "I also work with audio and video tools for creative projects and content.",
-    items: ["FL Studio", "Adobe Premiere Pro", "Canva", "Content Creation"],
+    desc: "Creative experience in audio, video, and visual design.",
+    items: ["FL Studio", "CapCut", "Blender", "Canva"],
+  },
+  {
+    title: "Professional Skills",
+    desc: "Skills developed through leadership and collaborative activities.",
+    items: ["Leadership", "Teamwork", "Communication", "Event Management", "Problem Solving"],
   },
 ];
 
@@ -23,22 +36,20 @@ export default function Skills() {
   return (
     <div className="skills-section">
       <SectionFX variant="skills" intensity={20.2} />
-      <SectionTitle title="Skills" subtitle="Tools and technologies I use." />
+      <SectionTitle title="Skills" subtitle="Technical, creative, and professional skills." />
 
       {/* ✅ NEW: Description area */}
       <div className="skills-intro glass" data-reveal>
         <h3 className="skills-h3">What I work with</h3>
         <p className="muted skills-p">
-          These are the tools and skills I use for building web projects and creating
-          content. I’m improving every day by practicing, building, and learning new
-          features.
+          My current focus is computer networking. I also have basic experience in software development, creative design, and leadership.
         </p>
 
         <div className="skills-chips">
-          <span className="skills-chip">Frontend</span>
-          <span className="skills-chip">UI/UX</span>
-          <span className="skills-chip">Audio</span>
-          <span className="skills-chip">Video</span>
+          <span className="skills-chip">Networking</span>
+          <span className="skills-chip">Software Development</span>
+          <span className="skills-chip">Creative Design</span>
+          <span className="skills-chip">Leadership</span>
         </div>
       </div>
 
@@ -59,7 +70,6 @@ export default function Skills() {
                   <div className="chip-dot" />
                   <div>
                     <div className="mini-title">{s}</div>
-                    <div className="mini-sub muted">Comfortable / Learning</div>
                   </div>
                 </div>
               ))}

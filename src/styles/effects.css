@@ -1560,6 +1560,10 @@
   font-size: 18px;
 }
 
+@media (max-width: 350px){
+  .brand-name, .brand-dot{ font-size: 16px; }
+}
+
 /* =========================
    HERO RESPONSIVE FIX
 ========================= */
