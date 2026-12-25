@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#49280e"/>
+      <stop offset="1" stop-color="#111117"/>
+    </radialGradient>
+    <linearGradient id="signal">
+      <stop stop-color="#ed7015"/>
+      <stop offset=".5" stop-color="#ffcb65"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#glow)"/>
+  <path stroke="#f59e0b" opacity=".35" d="M0 135h480"/>
+  <path stroke="url(#signal)" stroke-width="7" stroke-linecap="round"
+    d="M60 131v8 M72 125v20 M84 118v34 M96 127v16 M108 111v48 M120 93v84
+       M132 105v60 M144 121v28 M156 116v38 M168 100v70 M180 79v112 M192 61v148
+       M204 89v92 M216 110v50 M228 120v30 M240 102v66 M252 82v106 M264 99v72
+       M276 114v42 M288 126v18 M300 115v40 M312 95v80 M324 77v116 M336 98v74
+       M348 111v48 M360 121v28 M372 115v40 M384 125v20 M396 129v12 M408 126v18 M420 132v6"/>
+</svg>
