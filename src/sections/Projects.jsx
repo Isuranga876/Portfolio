@@ -5,6 +5,7 @@ import SectionFX from "../components/SectionFX";
 import lmsImg from "../assets/projects/lmslogo.png";
 import portfolioImg from "../assets/projects/portfolio.png";
 import miniAppsImg from "../assets/projects/todoapp.png";
+import audioMasterImg from "../assets/projects/audiomaster.svg";
 
 const PROJECTS = [
   {
@@ -34,6 +35,22 @@ const PROJECTS = [
     live: "",
     status: "ongoing",
   },
+  {
+    title: "AudioMaster",
+    subtitle: "AI-Powered Audio Processing Web Application",
+    desc: "An AI-powered web application for audio separation, mastering, pitch shifting, and interactive waveform visualization.",
+    image: audioMasterImg,
+    features: [
+      "AI-based vocal and instrument separation using Demucs",
+      "Audio mastering and effects",
+      "Pitch shifting and transposing",
+      "Interactive audio waveform visualization",
+      "User authentication using Supabase",
+    ],
+    technologies: "React, Python, FastAPI, Demucs, Supabase, Tailwind CSS, FFmpeg.",
+    status: "In Development",
+    private: true,
+  },
 ];
 
 export default function Projects() {
@@ -55,31 +72,32 @@ export default function Projects() {
               <div className="project-imgOverlay" />
             </div>
 
-            {/* ✅ REMOVED: Tag label section (React / UI/UX / Frontend) */}
-
             <h3>{p.title}</h3>
+            {p.subtitle && <strong className="accent">{p.subtitle}</strong>}
             <p className="muted project-desc">{p.desc}</p>
+            {p.features && (
+              <details>
+                <summary className="accent" style={{ cursor: "pointer" }}>Key Features & Technologies</summary>
+                <ul className="list muted">
+                  {p.features.map(feature => <li key={feature}>{feature}</li>)}
+                </ul>
+                <p className="muted"><strong>Technologies:</strong> {p.technologies}</p>
+              </details>
+            )}
 
             <div className="project-actions">
-              {/* ✅ Live Website */}
-              <a
-                className="btn btn-secondary hover-lift"
-                href={p.live}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Web
-              </a>
-
-              {/* ✅ GitHub */}
-              <a
-                className="btn btn-primary hover-lift"
-                href={p.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
+              {p.private ? (
+                <span className="project-status">Private Project</span>
+              ) : (
+                <>
+                  <a className="btn btn-secondary hover-lift" href={p.live} target="_blank" rel="noreferrer">
+                    Web
+                  </a>
+                  <a className="btn btn-primary hover-lift" href={p.github} target="_blank" rel="noreferrer">
+                    GitHub
+                  </a>
+                </>
+              )}
 
               {/* ✅ Status */}
               <span
@@ -90,7 +108,7 @@ export default function Projects() {
                 title={p.status === "done" ? "Completed Project" : "Work in Progress"}
               >
                 <span className="status-dot" />
-                {p.status === "done" ? "Completed" : "Ongoing"}
+                {p.status === "done" ? "Completed" : p.status === "ongoing" ? "Ongoing" : p.status}
               </span>
             </div>
           </div>
