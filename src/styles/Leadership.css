@@ -1,0 +1,74 @@
+.nova-board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.nova-roles {
+  display: grid;
+  gap: 8px;
+  border-left: 2px solid var(--accent, #f59e0b);
+  padding-left: 16px;
+  font-weight: 600;
+}
+
+.nova-heading { margin: 28px 0 14px; }
+#leadership article { min-width: 0; }
+#leadership h4 { font-size: 1.125rem; margin: 0; }
+#leadership .card p { margin: 8px 0 0; line-height: 1.65; }
+
+.event-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.event-gallery > button {
+  position: relative;
+  width: 64px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: transparent;
+}
+
+.event-gallery > button:first-child { width: 100%; aspect-ratio: 16 / 9; }
+.event-gallery > button:is(:hover, :focus-visible) { outline: 2px solid #f59e0b; }
+.event-gallery > button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.event-viewer {
+  margin: auto;
+  padding: 10px;
+  width: min(94vw, 1000px);
+  max-height: 94dvh;
+  background: #101116;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.event-viewer::backdrop { background: rgb(0 0 0 / 85%); }
+body:has(.event-viewer[open]) { overflow: hidden; }
+.event-viewer img {
+  display: block;
+  width: 100%;
+  height: min(74dvh, calc(94dvh - 100px));
+  object-fit: contain;
+}
+
+.event-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.event-controls button { min-width: 44px; min-height: 44px; }

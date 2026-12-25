@@ -59,18 +59,18 @@ export default function About() {
         <div className="card glass hover-glow" data-reveal>
           <h3>Quick Intro</h3>
           <p className="muted">
-            I am a BICT undergraduate at Rajarata University of Sri Lanka with a strong interest in front-end development and modern web interfaces. 
-I enjoy turning ideas into clean, functional, and responsive user experiences. 
-Alongside technology, I also explore creative work including music performance and digital content creation.
+            I am a BICT undergraduate at Rajarata University of Sri Lanka, currently focusing on computer networking and preparing for a career in Network Engineering. I have experience in web and mobile application development using React, Flutter, and Dart. Through my involvement in NOVA Music Association, I have developed leadership, teamwork, and communication skills. I also enjoy music, UI design, and creative digital work.
           </p>
         </div>
 
         <div className="card glass hover-tilt" data-reveal>
           <h3>What I Offer</h3>
           <ul className="list muted">
-            <li>Modern front-end development with responsive and structured UI design</li>
-            <li>Academic and internship-ready web systems and practical ICT projects</li>
-            <li>Creative digital content production and music performance</li>
+            <li>Foundational knowledge of networking and network troubleshooting.</li>
+            <li>Web and mobile application development using React, Flutter, and Dart.</li>
+            <li>UI design, audio editing, video editing, and 3D design.</li>
+            <li>Leadership, teamwork, communication, and event management.</li>
+            <li>A willingness to learn, adapt, and solve problems.</li>
           </ul>
         </div>
       </div>

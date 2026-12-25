@@ -5,6 +5,7 @@ import Home from "./sections/Home";
 import About from "./sections/About";
 import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
+import Leadership from "./sections/Leadership";
 import Music from "./sections/Music";
 import Contact from "./sections/Contact";
 import ChatWidget from "./components/ChatWidget";
@@ -55,6 +56,10 @@ export default function App() {
 
         <section id="projects" className="section">
           <Projects />
+        </section>
+
+        <section id="leadership" className="section">
+          <Leadership />
         </section>
 
         <section id="music" className="section">

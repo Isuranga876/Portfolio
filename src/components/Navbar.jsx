@@ -9,6 +9,7 @@ export default function Navbar() {
     { name: "About", link: "#about", id: "about" },
     { name: "Skills", link: "#skills", id: "skills" },
     { name: "Projects", link: "#projects", id: "projects" },
+    { name: "Leadership", link: "#leadership", id: "leadership" },
     { name: "Music", link: "#music", id: "music" },
     { name: "Contact", link: "#contact", id: "contact" },
   ];
@@ -42,7 +43,7 @@ export default function Navbar() {
           <img className="brand-logo" src={logoImg} alt="Isuranga logo" />
           <div className="brand-text">
             <span className="brand-name accent">Isuranga</span>
-            <span className="brand-dot muted">.dev</span>
+            <span className="brand-dot muted">&nbsp;Bandara</span>
           </div>
         </a>
 

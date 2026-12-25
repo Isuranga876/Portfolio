@@ -13,12 +13,12 @@ export default function Home() {
           <h3 className="hero-name">Isuranga Bandara</h3>
 
           <h1 className="hero-title">
-            <span className="accent">Front-End Developer</span> <br />
+            <span className="accent">Aspiring Network Engineer</span> <br />
             & BICT Undergraduate
           </h1>
 
           <p className="hero-desc">
-            I am a BICT undergraduate at Rajarata University of Sri Lanka, focused on building modern and responsive web interfaces using React. I develop structured ICT projects while also engaging in creative music and digital content work.
+            I am a BICT undergraduate at Rajarata University of Sri Lanka, currently building my knowledge in computer networking. I also have experience in web and mobile application development using React, Flutter, and Dart. Beyond technology, I am passionate about leadership, teamwork, music, and creative design.
           </p>
 
           <div className="hero-actions" data-reveal>
@@ -32,16 +32,16 @@ export default function Home() {
 
           <div className="hero-stats glass" data-reveal>
             <div className="stat">
-              <div className="stat-num accent">3+</div>
-              <div className="stat-label muted">Completed Projects</div>
+              <div className="stat-num accent">Networking</div>
+              <div className="stat-label muted">Current Focus</div>
             </div>
             <div className="stat">
-              <div className="stat-num accent">7+</div>
-              <div className="stat-label muted">Technical Skills</div>
+              <div className="stat-num accent">Development</div>
+              <div className="stat-label muted">Web & Mobile</div>
             </div>
             <div className="stat">
               <div className="stat-num accent">Leadership</div>
-              <div className="stat-label muted">Prefect & Team Work</div>
+              <div className="stat-label muted">Teamwork & Management</div>
             </div>
           </div>
         </div>
