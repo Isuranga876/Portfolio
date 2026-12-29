@@ -103,7 +103,7 @@ export default function Contact() {
 
           <div className="contact-row">
             <span className="muted">Email</span>
-            <span>nethk158@gmail.com</span>
+            <span>isurangauni876@gmail.com</span>
           </div>
           <div className="contact-row">
             <span className="muted">Phone</span>
