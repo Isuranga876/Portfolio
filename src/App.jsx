@@ -72,7 +72,9 @@ export default function App() {
 
         <footer className="footer">
           <p className="muted">
-            © {new Date().getFullYear()} Isuranga.dev — Built with React + Vite
+            &copy; {new Date().getFullYear()} Isuranga Bandara. All rights reserved.
+            <br />
+            Designed &amp; Developed by Isuranga Bandara.
           </p>
         </footer>
       </main>
