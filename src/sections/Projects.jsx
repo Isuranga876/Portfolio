@@ -6,6 +6,7 @@ import lmsImg from "../assets/projects/lmslogo.png";
 import portfolioImg from "../assets/projects/portfolio.png";
 import miniAppsImg from "../assets/projects/todoapp.png";
 import audioMasterImg from "../assets/projects/audiomaster.svg";
+import newYummyImg from "../assets/projects/Newyummy.png";
 
 const PROJECTS = [
   {
@@ -15,7 +16,7 @@ const PROJECTS = [
     image: lmsImg,
     github: "https://github.com/ThanujKularathna/Edvora.git",
     live: "",
-    status: "ongoing",
+    status: "Done",
   },
   {
     title: "Portfolio Website",
@@ -48,9 +49,25 @@ const PROJECTS = [
       "User authentication using Supabase",
     ],
     technologies: "React, Python, FastAPI, Demucs, Supabase, Tailwind CSS, FFmpeg.",
+    github: "https://github.com/Isuranga876/AudioMaster",
     status: "In Development",
-    private: true,
+    expandable: true,
   },
+
+  {
+    title: "New Yummy – Business Management System",
+    desc: "An Android business management application developed for my own tea business, New Yummy. Built with Flutter and Supabase, it manages product inventory, FIFO stock allocation, sales, digital invoices, outstanding payments and profit analytics, with separate Admin and Salesman dashboards.",
+    shortDesc: "A Flutter and Supabase business management app built for my own tea business.",
+    compact: true,
+    technologies: "Flutter, Dart, Supabase, PostgreSQL",
+    image: newYummyImg,
+    github: "https://github.com/Isuranga876/new-yummy",
+    live: "",
+    hideWeb: true,
+    expandable: true,
+    status: "ongoing",
+  },
+
 ];
 
 export default function Projects() {
@@ -74,10 +91,26 @@ export default function Projects() {
 
             <h3>{p.title}</h3>
             {p.subtitle && <strong className="accent">{p.subtitle}</strong>}
-            <p className="muted project-desc">{p.desc}</p>
-            {p.features && (
-              <details>
-                <summary className="accent" style={{ cursor: "pointer" }}>Key Features & Technologies</summary>
+            <p className="muted project-desc">{p.shortDesc || p.desc}</p>
+            {p.compact && !p.expandable && (
+              <details className="project-details">
+                <summary className="accent project-details-summary">
+                  <span>View project details</span>
+                  <span className="project-details-arrow" aria-hidden="true">⌄</span>
+                </summary>
+                <p className="muted project-desc">{p.desc}</p>
+                <p className="muted"><strong>Technologies:</strong> {p.technologies}</p>
+              </details>
+            )}
+            {p.technologies && !p.features && !p.compact && (
+              <p className="muted"><strong>Technologies:</strong> {p.technologies}</p>
+            )}
+            {p.features && !p.expandable && (
+              <details className="project-details">
+                <summary className="accent project-details-summary">
+                  <span>Key Features & Technologies</span>
+                  <span className="project-details-arrow" aria-hidden="true">⌄</span>
+                </summary>
                 <ul className="list muted">
                   {p.features.map(feature => <li key={feature}>{feature}</li>)}
                 </ul>
@@ -85,14 +118,52 @@ export default function Projects() {
               </details>
             )}
 
-            <div className="project-actions">
+            {p.expandable && (
+              <details className="project-details project-details-card">
+                <summary className="project-details-footer">
+                  <span
+                    className={
+                      "project-status " +
+                      (p.status === "done" ? "status-done" : "status-ongoing")
+                    }
+                    title={p.status === "done" ? "Completed Project" : "Work in Progress"}
+                  >
+                    <span className="status-dot" />
+                    {p.status === "done" ? "Completed" : p.status === "ongoing" ? "Ongoing" : p.status}
+                  </span>
+                  <a
+                    className="btn btn-primary hover-lift project-details-github"
+                    href={p.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    GitHub
+                  </a>
+                  <span className="project-expand-button" aria-label="Expand project details">⌄</span>
+                </summary>
+                <div className="project-details-content">
+                  {p.compact && <p className="muted project-desc">{p.desc}</p>}
+                  {p.features && (
+                    <ul className="list muted">
+                      {p.features.map(feature => <li key={feature}>{feature}</li>)}
+                    </ul>
+                  )}
+                  <p className="muted"><strong>Technologies:</strong> {p.technologies}</p>
+                </div>
+              </details>
+            )}
+
+            {!p.expandable && <div className="project-actions">
               {p.private ? (
                 <span className="project-status">Private Project</span>
               ) : (
                 <>
-                  <a className="btn btn-secondary hover-lift" href={p.live} target="_blank" rel="noreferrer">
-                    Web
-                  </a>
+                  {!p.hideWeb && (
+                    <a className="btn btn-secondary hover-lift" href={p.live} target="_blank" rel="noreferrer">
+                      Web
+                    </a>
+                  )}
                   <a className="btn btn-primary hover-lift" href={p.github} target="_blank" rel="noreferrer">
                     GitHub
                   </a>
@@ -110,7 +181,7 @@ export default function Projects() {
                 <span className="status-dot" />
                 {p.status === "done" ? "Completed" : p.status === "ongoing" ? "Ongoing" : p.status}
               </span>
-            </div>
+            </div>}
           </div>
         ))}
       </div>
